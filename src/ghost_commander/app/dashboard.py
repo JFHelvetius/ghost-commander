@@ -903,7 +903,7 @@ def _render_sweep(scenario: Scenario, replan: bool) -> None:
         legend=dict(orientation="h", y=1.1, font=dict(size=10)),
         xaxis=dict(title=labels[param], gridcolor="#1c2230"),
         yaxis=dict(title=f"{metric} %", range=[0, 105], gridcolor="#1c2230"))
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig)
     st.caption("Cada línea es una estrategia. La **distancia horizontal** entre curvas "
                "te dice cuánto *más* de ese recurso necesita una estrategia para igualar "
                "a otra (p. ej. cuánta más flota necesita greedy para llegar a lo de triage).")
@@ -1147,7 +1147,7 @@ def _render_mission(rec: RunRecording, scenario: Scenario, key_prefix: str = "")
         _animated_map_figure(rec, _world_w(rec), _world_h(rec),
                              frame_ms=int(st.session_state.get("play_ms", 130)),
                              shock_tick=scenario.shock_tick),
-        use_container_width=True, key=f"{key_prefix}map",
+        key=f"{key_prefix}map",
     )
     st.caption("**Drones** (color = qué hacen, forma = ▲ en ruta / ◆ en una tarea / "
                "● libre, tamaño = recursos): 🟩 trabajando · 🟦 yendo · ⬜ libre · "
@@ -1160,7 +1160,7 @@ def _render_mission(rec: RunRecording, scenario: Scenario, key_prefix: str = "")
         st.markdown("**Progreso a lo largo del tiempo**")
         st.plotly_chart(
             _progress_figure(rec, len(rec.frames) - 1, scenario.shock_tick),
-            use_container_width=True, key=f"{key_prefix}prog",
+            key=f"{key_prefix}prog",
         )
         st.caption("Verde = % de misión · azul = flota viva · raya roja = onda de choque.")
     with right:
@@ -1169,7 +1169,7 @@ def _render_mission(rec: RunRecording, scenario: Scenario, key_prefix: str = "")
         with st.expander("Registro técnico completo"):
             ev = pd.DataFrame(rec.events)
             if not ev.empty:
-                st.dataframe(ev.tail(300), use_container_width=True, height=240,
+                st.dataframe(ev.tail(300), height=240,
                              hide_index=True, key=f"{key_prefix}evt")
 
 
@@ -1248,7 +1248,7 @@ def _render_compare(scenario: Scenario, replan: bool = False) -> None:
         plot_bgcolor=_BG, paper_bgcolor=_BG, font=dict(color=_FG),
         yaxis=dict(range=[0, 112], title=f"{metric_name} %", gridcolor="#1c2230"),
     )
-    st.plotly_chart(bar, use_container_width=True)
+    st.plotly_chart(bar)
     st.caption(f"Altura de la barra = {metric_name} media que logró esa estrategia.")
 
     # how each strategy progresses over time — not just the endpoint
@@ -1268,7 +1268,7 @@ def _render_compare(scenario: Scenario, replan: bool = False) -> None:
         legend=dict(orientation="h", y=1.12, font=dict(size=10)),
         xaxis=dict(title="tick (paso de tiempo)", gridcolor="#1c2230"),
         yaxis=dict(title=f"{metric_name} %", range=[0, 105], gridcolor="#1c2230"))
-    st.plotly_chart(lines, use_container_width=True)
+    st.plotly_chart(lines)
     st.caption("Cada línea es una estrategia a lo largo del tiempo; se ve **quién llega "
                "más alto y se mantiene**.")
 
@@ -1279,7 +1279,7 @@ def _render_compare(scenario: Scenario, replan: bool = False) -> None:
              "% del óptimo": round(r.mean_coverage / opt * 100),
              "agentes perdidos": r.agents_lost, "reasignaciones": r.reassignments}
             for r in results])
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, hide_index=True)
         st.caption("**cobertura %** = fracción media del campo mantenida fresca · "
                    "**% del óptimo** = respecto a la mejor estrategia (optimal).")
     else:
@@ -1290,7 +1290,7 @@ def _render_compare(scenario: Scenario, replan: bool = False) -> None:
              "ticks": r.ticks_to_finish if r.ticks_to_finish is not None else "—",
              "agentes perdidos": r.agents_lost, "reasignaciones": r.reassignments}
             for r in results])
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, hide_index=True)
         st.caption("**misión %** = cuánto salvó · **% del óptimo** = respecto al máximo "
                    "posible por tick (>100% significa que batió al óptimo *miope* mirando "
                    "plazos) · **falladas** = tareas perdidas por deadline · **ticks** = en "
@@ -1329,7 +1329,7 @@ def _render_robust(scenario: Scenario, replan: bool, n_seeds: int, recurring: bo
         title=f"{metric.capitalize()} media ± desviación sobre {n_seeds} seeds", height=360,
         plot_bgcolor=_BG, paper_bgcolor=_BG, font=dict(color=_FG),
         yaxis=dict(range=[0, 112], title=f"{metric} %", gridcolor="#1c2230"))
-    st.plotly_chart(bar, use_container_width=True)
+    st.plotly_chart(bar)
     st.caption("Las barras de error son la desviación entre seeds: cuanto más cortas, "
                "más **consistente** es la estrategia, no solo más alta de media.")
 
@@ -1338,7 +1338,7 @@ def _render_robust(scenario: Scenario, replan: bool, n_seeds: int, recurring: bo
          "± desv.": round(r.std * 100, 1), "min": round(r.lo * 100, 1),
          "max": round(r.hi * 100, 1), "tasa victorias": f"{r.win_rate*100:.0f}%"}
         for r in robust])
-    st.dataframe(df, use_container_width=True, hide_index=True)
+    st.dataframe(df, hide_index=True)
     st.caption("**tasa de victorias** = en cuántas de las seeds esa estrategia fue la "
                "mejor (empates incluidos). Que nadie gane el 100% es el hallazgo honesto: "
                "no hay un campeón universal.")

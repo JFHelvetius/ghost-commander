@@ -4,6 +4,6 @@
 numpy>=1.26
 # Cap below 1.59: later releases remove `use_container_width` (deprecated after
 # 2025-12-31), which the dashboard still uses. Pinned to a range tested green.
-streamlit==1.58.0
+streamlit>=1.58,<2.0
 plotly>=5.18
 pandas>=2.0
